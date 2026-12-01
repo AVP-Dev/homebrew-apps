@@ -22,6 +22,14 @@ brew tap AVP-Dev/apps
 | :--- | :--- | :--- |
 | **[talos](Formula/talos.rb)** | Local CLI-first orchestrator for AI coding agents with Team and Pair modes | `brew install AVP-Dev/apps/talos` |
 
+## Development previews
+
+| Formula | Description | Installation (after preview publication) |
+| :--- | :--- | :--- |
+| **[agentik](Formula/agentik.rb)** | Agent Starter Kit project onboarding | `brew install --HEAD AVP-Dev/apps/agentik` |
+
+Run `agentik setup` after installation and `agentik refresh` after updating. This HEAD formula follows the Starter Kit development branch; a stable formula will use a verified release tag.
+
 ## macOS Apps
 
 | App | Installation |
