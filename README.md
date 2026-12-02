@@ -27,7 +27,7 @@ brew tap AVP-Dev/apps
 
 | App | Installation |
 | :--- | :--- |
-| **[NYX Vox](https://nyx-vox.avpdev.com/)** (Apple Silicon) | `brew install --cask AVP-Dev/apps/nyx-vox` |
+| **[NYX Vox](https://apps.avpdev.com/)** (Apple Silicon) | `brew install --cask AVP-Dev/apps/nyx-vox` |
 
 ## Documentation & Issues
 
