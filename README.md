@@ -20,6 +20,7 @@ brew tap AVP-Dev/apps
 
 | Formula | Description | Installation |
 | :--- | :--- | :--- |
+| **[akes](Formula/akes.rb)** | Self-hosted single-binary Personal AI Harness (Apple Silicon & Linux) | `brew install AVP-Dev/apps/akes` |
 | **[talos](Formula/talos.rb)** | Local CLI-first orchestrator for AI coding agents with Team and Pair modes | `brew install AVP-Dev/apps/talos` |
 
 ## macOS Apps
@@ -30,6 +31,7 @@ brew tap AVP-Dev/apps
 
 ## Documentation & Issues
 
+- AKES Repository: [github.com/AVP-Dev/akes](https://github.com/AVP-Dev/akes)
 - TALOS Repository: [github.com/AVP-Dev/talos](https://github.com/AVP-Dev/talos)
 - Issues & Bug Reports: [Report an issue](https://github.com/AVP-Dev/homebrew-apps/issues)
 

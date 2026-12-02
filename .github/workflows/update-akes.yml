@@ -1,0 +1,77 @@
+name: Auto-update AKES Formula
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [akes-release]
+
+permissions:
+  contents: write
+
+jobs:
+  update-formula:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+
+      - name: Check and update AKES formula
+        run: |
+          set -euo pipefail
+
+          echo "Fetching latest release of AKES..."
+          RELEASE_JSON=$(curl -sSL -H "Accept: application/vnd.github+json" https://api.github.com/repos/AVP-Dev/akes/releases/latest)
+          LATEST_TAG=$(echo "$RELEASE_JSON" | jq -r '.tag_name // empty')
+          VERSION="${LATEST_TAG#v}"
+
+          if [ -z "$VERSION" ] || [ "$VERSION" = "null" ]; then
+            echo "Failed to retrieve latest tag name."
+            exit 1
+          fi
+
+          SUMS_URL=$(echo "$RELEASE_JSON" | jq -r '.assets[] | select(.name == "SHA256SUMS.txt") | .browser_download_url')
+          if [ -z "$SUMS_URL" ] || [ "$SUMS_URL" = "null" ]; then
+            echo "SHA256SUMS.txt not found in release assets."
+            exit 1
+          fi
+
+          SUMS=$(curl -sSL "$SUMS_URL")
+          SHA_DARWIN_ARM64=$(echo "$SUMS" | awk '$2 == "akes-darwin-arm64" {print $1}')
+          SHA_LINUX_AMD64=$(echo "$SUMS" | awk '$2 == "akes-linux-amd64" {print $1}')
+          SHA_LINUX_ARM64=$(echo "$SUMS" | awk '$2 == "akes-linux-arm64" {print $1}')
+
+          if [ -z "$SHA_DARWIN_ARM64" ] || [ -z "$SHA_LINUX_AMD64" ] || [ -z "$SHA_LINUX_ARM64" ]; then
+            echo "Missing expected binary checksums in SHA256SUMS.txt."
+            exit 1
+          fi
+
+          CURRENT_VERSION=$(grep -E 'version "' Formula/akes.rb | head -n 1 | sed -E 's/.*version "([^"]+)".*/\1/')
+          CURRENT_DARWIN_SHA=$(awk '/akes-darwin-arm64/{getline; print}' Formula/akes.rb | sed -E 's/.*sha256 "([^"]+)".*/\1/')
+          if [ "$VERSION" = "$CURRENT_VERSION" ] && [ "$SHA_DARWIN_ARM64" = "$CURRENT_DARWIN_SHA" ]; then
+            echo "Formula is already up to date ($VERSION)."
+            exit 0
+          fi
+
+          export VERSION SHA_DARWIN_ARM64 SHA_LINUX_AMD64 SHA_LINUX_ARM64
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+
+          p = Path("Formula/akes.rb")
+          text = p.read_text()
+          ver = os.environ["VERSION"]
+          text = re.sub(r'version "[^"]+"', f'version "{ver}"', text, count=1)
+          text = re.sub(r'releases/download/v[^/]+/', f'releases/download/v{ver}/', text)
+          text = re.sub(r'(akes-darwin-arm64"\s*\n\s*sha256 )"[^"]+"', rf'\1"{os.environ["SHA_DARWIN_ARM64"]}"', text)
+          text = re.sub(r'(akes-linux-arm64"\s*\n\s*sha256 )"[^"]+"', rf'\1"{os.environ["SHA_LINUX_ARM64"]}"', text)
+          text = re.sub(r'(akes-linux-amd64"\s*\n\s*sha256 )"[^"]+"', rf'\1"{os.environ["SHA_LINUX_AMD64"]}"', text)
+          p.write_text(text)
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/akes.rb
+          git commit -m "chore(formula): bump akes to $VERSION"
+          git push
