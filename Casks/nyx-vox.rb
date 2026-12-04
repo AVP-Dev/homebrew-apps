@@ -1,6 +1,6 @@
 cask "nyx-vox" do
-  version "1.7.0"
-  sha256 "764fc5f2063067baff5bc48218463f40e251693ca741d68ef54e8175bd29c187"
+  version "1.7.2"
+  sha256 "ca061d7658f1bddab6bedcfcf86881432303bcb10dab24bd7774ef99e84daab9"
 
   url "https://github.com/AVP-Dev/nyx-vox/releases/download/v#{version}/NYX.Vox_#{version}_aarch64.dmg"
   name "NYX Vox"
