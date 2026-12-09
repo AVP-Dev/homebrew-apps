@@ -4,13 +4,13 @@
 class Akes < Formula
   desc "Self-hosted single-binary Personal AI Harness with memory, skills, MCP, and sandboxed execution"
   homepage "https://github.com/AVP-Dev/akes"
-  version "0.7.2"
+  version "0.7.5"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/AVP-Dev/akes/releases/download/v0.7.2/akes-darwin-arm64"
-      sha256 "7ab8a8d04718cf1e5a363a3e96a9d39fbaaae671f9b6b3d4f54e1236f1fc6cc2"
+      url "https://github.com/AVP-Dev/akes/releases/download/v0.7.5/akes-darwin-arm64"
+      sha256 "e73cb7b3637fdaaf4158eb074fac5115e8ad45ff5ef32b16a035f78c57067373"
 
       def install
         bin.install "akes-darwin-arm64" => "akes"
@@ -20,16 +20,16 @@ class Akes < Formula
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/AVP-Dev/akes/releases/download/v0.7.2/akes-linux-arm64"
-      sha256 "8098e2f864bc7e0b2ad55a5e374537dae987b24e216fa3ce1a5f7468b8564028"
+      url "https://github.com/AVP-Dev/akes/releases/download/v0.7.5/akes-linux-arm64"
+      sha256 "e012f9fa2bfd93b0eaaf4a78e25fcf28d39c228f69a1f5b28fc5070c8fd119dc"
 
       def install
         bin.install "akes-linux-arm64" => "akes"
       end
     end
     if Hardware::CPU.intel?
-      url "https://github.com/AVP-Dev/akes/releases/download/v0.7.2/akes-linux-amd64"
-      sha256 "73e64f3faa06dd718f2f3ee58d3692e0392e5f164c8cac155ebfad16f97aad4a"
+      url "https://github.com/AVP-Dev/akes/releases/download/v0.7.5/akes-linux-amd64"
+      sha256 "9721b6aaa620e573141bda416af871802453cd6179478a069fbdcee0d890a4b3"
 
       def install
         bin.install "akes-linux-amd64" => "akes"
